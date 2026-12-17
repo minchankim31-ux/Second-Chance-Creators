@@ -1,0 +1,800 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Chance Creators — SFS</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f5f2eb;
+  --ink: #20231f;
+  --muted: #77766e;
+  --orange: #c86e48;
+  --line: #dedbd2;
+  --green: #64745c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button { font-family: inherit; }
+
+nav {
+  height: 78px;
+  padding: 0 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.logo span { color: var(--orange); }
+
+.nav-right {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.hero {
+  min-height: 620px;
+  padding: 100px 10% 90px;
+  display: grid;
+  grid-template-columns: 1.25fr .75fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(55px, 7.5vw, 105px);
+  line-height: .99;
+  font-weight: 400;
+  letter-spacing: -3px;
+  margin: 27px 0;
+}
+
+h1 em {
+  color: var(--orange);
+  font-weight: 400;
+}
+
+.hero-desc {
+  max-width: 450px;
+  color: var(--muted);
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.start {
+  margin-top: 30px;
+  background: var(--ink);
+  color: white;
+  border: none;
+  padding: 19px 28px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .25s;
+}
+
+.start:hover {
+  background: var(--orange);
+  transform: translateY(-3px);
+}
+
+.hero-art {
+  height: 400px;
+  background: #e8e4da;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.circle {
+  width: 250px;
+  height: 250px;
+  border: 1px solid #9b9a87;
+  border-radius: 50%;
+  position: absolute;
+}
+
+.circle.two {
+  width: 190px;
+  height: 190px;
+  border-color: var(--orange);
+}
+
+.art-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 55px;
+  z-index: 1;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.art-caption {
+  position: absolute;
+  bottom: 20px;
+  left: 22px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.details {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  padding: 30px 10%;
+  text-align: center;
+}
+
+.detail {
+  border-right: 1px solid var(--line);
+}
+
+.detail:last-child { border: none; }
+
+.detail strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.detail p {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 0;
+}
+
+.about {
+  padding: 100px 12%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+
+.about h2, .survey-title, .thanks h2 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 400;
+  font-size: 47px;
+  line-height: 1.15;
+}
+
+.about p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.about-number {
+  font-family: 'Playfair Display', serif;
+  color: var(--orange);
+  font-size: 110px;
+  opacity: .8;
+}
+
+.survey-section {
+  display: none;
+  padding: 90px 20px 110px;
+  border-top: 1px solid var(--line);
+}
+
+.survey-section.active {
+  display: block;
+  animation: appear .6s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.survey-inner {
+  max-width: 680px;
+  margin: auto;
+}
+
+.survey-heading {
+  margin-bottom: 60px;
+}
+
+.survey-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 48px;
+  font-weight: 400;
+  margin: 15px 0;
+}
+
+.survey-heading p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.progress-line {
+  width: 100%;
+  height: 2px;
+  background: var(--line);
+  margin-bottom: 65px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--orange);
+  transition: width .4s;
+}
+
+.question { display: none; }
+.question.active {
+  display: block;
+  animation: appear .4s ease;
+}
+
+.question-number {
+  color: var(--orange);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.question h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.3;
+  margin: 20px 0 12px;
+}
+
+.question .sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 32px;
+}
+
+.choices {
+  display: grid;
+  gap: 12px;
+}
+
+.choice {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: .2s;
+  font-size: 14px;
+}
+
+.choice:hover {
+  border-color: var(--orange);
+  padding-left: 29px;
+}
+
+.choice.selected {
+  background: #eae4d8;
+  border-color: var(--orange);
+}
+
+.choice input { display: none; }
+
+.choice .symbol {
+  color: var(--orange);
+  opacity: 0;
+  font-size: 18px;
+}
+
+.choice.selected .symbol { opacity: 1; }
+
+textarea, select {
+  width: 100%;
+  padding: 20px;
+  background: transparent;
+  border: 1px solid var(--line);
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  color: var(--ink);
+}
+
+textarea:focus, select:focus {
+  border-color: var(--orange);
+}
+
+textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 45px;
+  align-items: center;
+}
+
+.next, .back {
+  padding: 17px 25px;
+  cursor: pointer;
+  font-size: 11px;
+  letter-spacing: 2px;
+  transition: .2s;
+}
+
+.next {
+  background: var(--ink);
+  color: white;
+  border: none;
+}
+
+.next:hover { background: var(--orange); }
+
+.back {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.back:hover { border-color: var(--ink); color: var(--ink); }
+
+.thanks {
+  display: none;
+  text-align: center;
+  padding: 100px 20px;
+  animation: appear .6s ease;
+}
+
+.thanks.active { display: block; }
+
+.thanks .big {
+  font-family: 'Playfair Display', serif;
+  font-size: 100px;
+  color: var(--orange);
+}
+
+.thanks p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 40px 8%;
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+@media(max-width:750px) {
+  .hero, .about { grid-template-columns: 1fr; padding: 65px 8%; }
+  .hero-art { height: 300px; }
+  .details { padding: 25px 5%; }
+  .detail strong { font-size: 20px; }
+  .detail p { font-size: 8px; }
+  .about { gap: 20px; }
+  .about-number { font-size: 75px; }
+  .survey-heading h2 { font-size: 37px; }
+  .question h3 { font-size: 29px; }
+  footer { flex-direction: column; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">Second Chance<span>.</span></div>
+  <div class="nav-right">SFS · COMMUNITY ENGAGEMENT</div>
+</nav>
+
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">A COMMUNITY INITIATIVE · SEOUL FOREIGN SCHOOL</div>
+    <h1>Waste less.<br>Create <em>more.</em></h1>
+    <p class="hero-desc">
+      What if the things we throw away could become something
+      worth keeping? We're rethinking how our school uses
+      materials, one second chance at a time.
+    </p>
+    <button class="start" onclick="startSurvey()">
+      SHARE YOUR THOUGHTS &nbsp; ↗
+    </button>
+  </div>
+
+  <div class="hero-art">
+    <div class="circle"></div>
+    <div class="circle two"></div>
+    <div class="art-text">RE<br>CREATE<span style="color:#c86e48">.</span></div>
+    <div class="art-caption">GIVE MATERIALS A NEW PURPOSE — 2026</div>
+  </div>
+</section>
+
+<section class="details">
+  <div class="detail">
+    <strong>01</strong>
+    <p>RETHINK</p>
+  </div>
+  <div class="detail">
+    <strong>02</strong>
+    <p>REUSE</p>
+  </div>
+  <div class="detail">
+    <strong>03</strong>
+    <p>RECREATE</p>
+  </div>
+</section>
+
+<section class="about">
+  <div>
+    <div class="eyebrow">WHAT WE BELIEVE</div>
+    <h2>Every material has a second story.</h2>
+  </div>
+  <div>
+    <p>
+      Second Chance Creators is a Community Engagement Group
+      at Seoul Foreign School. We collect recyclable and reusable
+      materials from our school community and turn them into
+      new, creative, and useful products.
+    </p>
+    <p>
+      But we don't want to decide what to make on our own.
+      We want to understand what our community needs, what
+      students care about, and what ideas inspire them.
+    </p>
+    <p><strong>Your opinion is part of the process.</strong></p>
+  </div>
+</section>
+
+<section class="survey-section" id="survey">
+  <div class="survey-inner">
+
+    <div class="survey-heading">
+      <div class="eyebrow">SECOND CHANCE CREATORS · STUDENT SURVEY</div>
+      <h2>Let's start a conversation.</h2>
+      <p>A few questions. A few minutes. A chance to make something better.</p>
+    </div>
+
+    <div class="progress-info">
+      <span id="stepLabel">QUESTION 01 OF 08</span>
+      <span id="percentage">0%</span>
+    </div>
+    <div class="progress-line">
+      <div class="progress-fill" id="progress"></div>
+    </div>
+
+    <form id="surveyForm">
+
+      <div class="question active" data-step="0">
+        <div class="question-number">01 — INTRODUCTION</div>
+        <h3>Which grade are you currently in?</h3>
+        <p class="sub">We'd like to understand our school community.</p>
+        <div class="choices">
+          <label class="choice"><span>Grade 6</span><input type="radio" name="grade" value="Grade 6"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Grade 7</span><input type="radio" name="grade" value="Grade 7"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Grade 8</span><input type="radio" name="grade" value="Grade 8"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Grade 9</span><input type="radio" name="grade" value="Grade 9"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Grade 10</span><input type="radio" name="grade" value="Grade 10"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Grade 11</span><input type="radio" name="grade" value="Grade 11"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Grade 12</span><input type="radio" name="grade" value="Grade 12"><span class="symbol">✓</span></label>
+        </div>
+      </div>
+
+      <div class="question" data-step="1">
+        <div class="question-number">02 — AWARENESS</div>
+        <h3>How much do you think about recycling in your everyday life?</h3>
+        <p class="sub">There are no right or wrong answers.</p>
+        <div class="choices">
+          <label class="choice"><span>Very often</span><input type="radio" name="awareness" value="Very often"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Sometimes</span><input type="radio" name="awareness" value="Sometimes"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Rarely</span><input type="radio" name="awareness" value="Rarely"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Almost never</span><input type="radio" name="awareness" value="Almost never"><span class="symbol">✓</span></label>
+        </div>
+      </div>
+
+      <div class="question" data-step="2">
+        <div class="question-number">03 — OBSERVATION</div>
+        <h3>What materials do you think are most commonly wasted at SFS?</h3>
+        <p class="sub">Select all that apply.</p>
+        <div class="choices">
+          <label class="choice"><span>Paper and cardboard</span><input type="checkbox" name="materials" value="Paper and cardboard"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Plastic bottles and containers</span><input type="checkbox" name="materials" value="Plastic bottles and containers"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Plastic packaging</span><input type="checkbox" name="materials" value="Plastic packaging"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Old school supplies</span><input type="checkbox" name="materials" value="Old school supplies"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Fabric and clothing</span><input type="checkbox" name="materials" value="Fabric and clothing"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Other</span><input type="checkbox" name="materials" value="Other"><span class="symbol">✓</span></label>
+        </div>
+      </div>
+
+      <div class="question" data-step="3">
+        <div class="question-number">04 — INTEREST</div>
+        <h3>Would you use a product made from recycled materials?</h3>
+        <p class="sub">Imagine something made from materials that would otherwise be discarded.</p>
+        <div class="choices">
+          <label class="choice"><span>Definitely</span><input type="radio" name="interest" value="Definitely"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Probably</span><input type="radio" name="interest" value="Probably"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Not sure</span><input type="radio" name="interest" value="Not sure"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Probably not</span><input type="radio" name="interest" value="Probably not"><span class="symbol">✓</span></label>
+        </div>
+      </div>
+
+      <div class="question" data-step="4">
+        <div class="question-number">05 — CREATIVITY</div>
+        <h3>What kinds of products would you actually want us to create?</h3>
+        <p class="sub">Choose as many as you like.</p>
+        <div class="choices">
+          <label class="choice"><span>Stationery and school supplies</span><input type="checkbox" name="products" value="Stationery"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Bags, pouches and accessories</span><input type="checkbox" name="products" value="Bags and accessories"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Room decorations</span><input type="checkbox" name="products" value="Room decorations"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Useful everyday items</span><input type="checkbox" name="products" value="Everyday items"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Art and creative products</span><input type="checkbox" name="products" value="Art products"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Something completely different</span><input type="checkbox" name="products" value="Something different"><span class="symbol">✓</span></label>
+        </div>
+      </div>
+
+      <div class="question" data-step="5">
+        <div class="question-number">06 — PARTICIPATION</div>
+        <h3>Would you be willing to contribute reusable materials to our group?</h3>
+        <p class="sub">For example, clean cardboard, containers, or unused supplies.</p>
+        <div class="choices">
+          <label class="choice"><span>Yes, definitely</span><input type="radio" name="donate" value="Yes"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Maybe, depending on what is needed</span><input type="radio" name="donate" value="Maybe"><span class="symbol">✓</span></label>
+          <label class="choice"><span>Not currently</span><input type="radio" name="donate" value="No"><span class="symbol">✓</span></label>
+        </div>
+      </div>
+
+      <div class="question" data-step="6">
+        <div class="question-number">07 — YOUR IDEAS</div>
+        <h3>What is one creative product you think we should make?</h3>
+        <p class="sub">Think about materials that are commonly thrown away at school.</p>
+        <textarea name="idea" maxlength="1000" placeholder="For example, we could turn old cardboard into..."></textarea>
+      </div>
+
+      <div class="question" data-step="7">
+        <div class="question-number">08 — THE BIGGER PICTURE</div>
+        <h3>What would encourage more students to recycle and reuse materials?</h3>
+        <p class="sub">Your suggestions could help us improve our project.</p>
+        <textarea name="suggestion" maxlength="1000" placeholder="I think students would be more interested if..."></textarea>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="back" id="backBtn" onclick="changeStep(-1)">← BACK</button>
+        <button type="button" class="next" id="nextBtn" onclick="changeStep(1)">CONTINUE →</button>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+<section class="thanks" id="thanks">
+  <div class="big">02.</div>
+  <div class="eyebrow">THANK YOU FOR TAKING PART</div>
+  <h2>Your ideas deserve<br>a second chance.</h2>
+  <p>
+    Your response has been recorded.<br>
+    Together, we can make something meaningful out of what we already have.
+  </p>
+  <button class="start" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+    BACK TO THE BEGINNING ↗
+  </button>
+</section>
+
+<footer>
+  <span>SECOND CHANCE CREATORS</span>
+  <span>SEOUL FOREIGN SCHOOL · 2026</span>
+</footer>
+
+<script>
+
+// ======================================
+// SUPABASE CONNECTION
+// ======================================
+
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const connected =
+  SUPABASE_URL.startsWith("https://") &&
+  SUPABASE_KEY !== "YOUR_SUPABASE_PUBLISHABLE_KEY";
+
+const db = connected
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
+
+// ======================================
+// INTERACTIVE ANSWER SELECTION
+// ======================================
+
+document.querySelectorAll(".choice input").forEach(input => {
+  input.addEventListener("change", () => {
+    const name = input.name;
+
+    if (input.type === "radio") {
+      document.querySelectorAll(
+        `input[name="${name}"]`
+      ).forEach(el => {
+        el.closest(".choice").classList.toggle(
+          "selected", el.checked
+        );
+      });
+    } else {
+      input.closest(".choice").classList.toggle(
+        "selected", input.checked
+      );
+    }
+  });
+});
+
+
+// ======================================
+// SURVEY NAVIGATION
+// ======================================
+
+let currentStep = 0;
+const questions = [...document.querySelectorAll(".question")];
+const total = questions.length;
+
+function showStep() {
+  questions.forEach((q, i) => {
+    q.classList.toggle("active", i === currentStep);
+  });
+
+  document.getElementById("stepLabel").textContent =
+    `QUESTION ${String(currentStep + 1).padStart(2,"0")} OF ${total}`;
+
+  const percentage = Math.round(((currentStep + 1) / total) * 100);
+
+  document.getElementById("percentage").textContent =
+    percentage + "%";
+
+  document.getElementById("progress").style.width =
+    percentage + "%";
+
+  document.getElementById("backBtn").style.visibility =
+    currentStep === 0 ? "hidden" : "visible";
+
+  document.getElementById("nextBtn").textContent =
+    currentStep === total - 1 ? "SUBMIT →" : "CONTINUE →";
+
+  document.getElementById("survey").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function startSurvey() {
+  document.getElementById("survey").classList.add("active");
+  showStep();
+  document.getElementById("survey").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function changeStep(direction) {
+  if (direction === 1) {
+    const current = questions[currentStep];
+
+    const radios = [...current.querySelectorAll(
+      'input[type="radio"][required]'
+    )];
+
+    if (radios.length) {
+      const name = radios[0].name;
+      if (!document.querySelector(
+        `input[name="${name}"]:checked`
+      )) {
+        alert("Please select an answer before continuing.");
+        return;
+      }
+    }
+
+    currentStep++;
+
+    if (currentStep >= total) {
+      submitSurvey();
+      return;
+    }
+  } else {
+    currentStep--;
+  }
+
+  showStep();
+}
+
+
+// ======================================
+// SUBMIT RESPONSES
+// ======================================
+
+async function submitSurvey() {
+  const form = document.getElementById("surveyForm");
+  const data = new FormData(form);
+
+  const response = {
+    grade: data.get("grade"),
+    awareness: data.get("awareness"),
+    materials: data.getAll("materials"),
+    interest: data.get("interest"),
+    products: data.getAll("products"),
+    donate: data.get("donate"),
+    idea: data.get("idea"),
+    suggestion: data.get("suggestion")
+  };
+
+  if (!db) {
+    alert("Please connect your Supabase database first.");
+    return;
+  }
+
+  const button = document.getElementById("nextBtn");
+  button.disabled = true;
+  button.textContent = "SUBMITTING...";
+
+  try {
+    const { error } = await db
+      .from("second_chance_responses")
+      .insert([response]);
+
+    if (error) throw error;
+
+    document.getElementById("survey").classList.remove("active");
+    document.getElementById("thanks").classList.add("active");
+
+    document.getElementById("thanks").scrollIntoView({
+      behavior: "smooth"
+    });
+
+  } catch (error) {
+    console.error(error);
+    alert("Something went wrong. Please try again.");
+    button.disabled = false;
+    button.textContent = "SUBMIT →";
+  }
+}
+
+</script>
+</body>
+</html>
